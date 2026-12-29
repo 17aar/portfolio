@@ -1,481 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aarush Pokhariyal — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Aarush Pokhariyal.">
 
-    <meta name="description" content="Aarush's personal portfolio showcasing projects, skills, and experience in electronics and technology.">
+  <!-- Fonts: Outfit (display) + Plus Jakarta Sans (body) + JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <title>Aarush | Personal Portfolio</title>
+  <!-- Icons8 Line Awesome (zero build tools) -->
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <canvas class="sky-canvas" id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="theme-veil" id="themeVeil" aria-hidden="true"></div>
 
-    <!-- NAVIGATION -->
-    <header>
-        <nav class="navbar">
+  <!-- Minimal Navigation (no AP badge / name) -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
 
-            <a href="#home" class="logo">Aarush<span>.</span></a>
+        <div class="nav-item">
+          <a href="#projects" class="nav-link">
+            Projects <i class="las la-angle-down nav-caret" aria-hidden="true"></i>
+          </a>
+          <div class="nav-dropdown" role="menu">
+            <div class="dropdown-label">Index / 04 Builds</div>
+            <button type="button" class="dropdown-item" data-jump-project="smart-resource-finder" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Smart College Resource Finder</span>
+                <span class="dropdown-item-sub">Prototype Done · Node.js / Web</span>
+              </span>
+              <span class="status-dot active" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="dropdown-item" data-jump-project="automated-solar-tracker" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Automated Solar Tracker</span>
+                <span class="dropdown-item-sub">Learning Build · RAWS / Arduino</span>
+              </span>
+              <span class="status-dot learning" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="dropdown-item" data-jump-project="hotel-management-system" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Hotel Management System</span>
+                <span class="dropdown-item-sub">Archived · Python / MySQL</span>
+              </span>
+              <span class="status-dot archived" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="dropdown-item" data-jump-project="loop-based-calculator" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Loop-Based Calculator</span>
+                <span class="dropdown-item-sub">Archived · Python (Class 11)</span>
+              </span>
+              <span class="status-dot archived" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
 
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <div class="nav-item">
+          <a href="#spie" class="nav-link">
+            SPIE ANDC <i class="las la-angle-down nav-caret" aria-hidden="true"></i>
+          </a>
+          <div class="nav-dropdown" role="menu">
+            <div class="dropdown-label">Chapter &amp; Activities</div>
+            <button type="button" class="dropdown-item" data-jump-exp="exp-technical" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Technical Team</span>
+                <span class="dropdown-item-sub">SHODH UDAAN 2.0 shortlist</span>
+              </span>
+              <i class="las la-arrow-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="dropdown-item" data-jump-exp="exp-executive" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Executive Team (2026–27)</span>
+                <span class="dropdown-item-sub">Operations &amp; coordination</span>
+              </span>
+              <i class="las la-arrow-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="dropdown-item" data-jump-exp="exp-raws" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">RAWS Hardware Wing</span>
+                <span class="dropdown-item-sub">Arduino &amp; ray optics demo</span>
+              </span>
+              <i class="las la-arrow-right" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="dropdown-item" data-jump-exp="exp-excursions" role="menuitem">
+              <span class="dropdown-item-main">
+                <span class="dropdown-item-title">Excursions &amp; Competitions</span>
+                <span class="dropdown-item-sub">SEMICON India 2026 · Mimamsa '27</span>
+              </span>
+              <i class="las la-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
 
-            <div class="nav-actions">
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
 
-                <button id="theme-toggle" aria-label="Toggle theme">
-                    ☀
-                </button>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+          <span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <i class="las la-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-                <button class="menu-toggle" id="menu-toggle"
-                    aria-label="Toggle navigation" aria-expanded="false">
-                    ☰
-                </button>
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#spie">SPIE ANDC &amp; Activities</a>
+    <a href="#contact">Contact</a>
+  </div>
 
+  <main id="about">
+    <!-- Clean Opening: Name + About Me + More Info & Contact -->
+    <section class="intro-section">
+      <div class="container">
+        <div class="intro-wrap">
+          <h1 class="intro-title intro-fade">Aarush Pokhariyal</h1>
+          <p class="intro-about intro-fade d2">
+            I like understanding how things work—whether that's wiring a basic circuit in the lab,
+            setting up a local server to test a team project, or writing clean code in Python and C++.
+            Most of my time goes into learning by building small, practical things, collaborating with
+            student teams, and picking up new fundamentals along the way.
+          </p>
+
+          <div class="intro-actions intro-fade d3">
+            <a href="#projects" class="btn btn-primary">
+              More Info <i class="las la-arrow-down" aria-hidden="true"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="las la-envelope"></i> Contact
+            </a>
+          </div>
+
+          <div class="social-strip intro-fade d4" aria-label="Social links">
+            <a class="social-link" href="https://github.com/17aar" target="_blank" rel="noopener noreferrer">
+              <i class="lab la-github"></i> GitHub
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/17aar/" target="_blank" rel="noopener noreferrer">
+              <i class="lab la-linkedin-in"></i> LinkedIn
+            </a>
+            <a class="social-link" href="https://www.instagram.com/17aarush/" target="_blank" rel="noopener noreferrer">
+              <i class="lab la-instagram"></i> Instagram
+            </a>
+            <a class="social-link" href="mailto:aarush.pokhriyal.17@gmail.com">
+              <i class="las la-at"></i> Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Projects Showcase -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>01 / Selected Builds</div>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-desc">
+              A factual index of team prototypes, learning builds, and archived coursework—each labeled by current status and exact scope.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by status">
+            <button type="button" class="filter-btn is-active" data-project-filter="all">All (4)</button>
+            <button type="button" class="filter-btn" data-project-filter="active">Active / Prototype</button>
+            <button type="button" class="filter-btn" data-project-filter="learning">Learning Build</button>
+            <button type="button" class="filter-btn" data-project-filter="archived">Archived</button>
+          </div>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="showcase-list" role="tablist" aria-label="Project list">
+            <button type="button" class="showcase-tab is-active" data-project-id="smart-resource-finder" data-status="active" role="tab" aria-selected="true">
+              <div class="tab-meta">
+                <span>01 / WEB</span>
+                <span class="status-dot active" aria-hidden="true"></span>
+              </div>
+              <span class="tab-title">Smart College Resource Finder</span>
+              <span class="mono-index">Prototype Done</span>
+            </button>
+
+            <button type="button" class="showcase-tab" data-project-id="automated-solar-tracker" data-status="learning" role="tab" aria-selected="false">
+              <div class="tab-meta">
+                <span>02 / RAWS</span>
+                <span class="status-dot learning" aria-hidden="true"></span>
+              </div>
+              <span class="tab-title">Automated Solar Tracker</span>
+              <span class="mono-index">Learning Build</span>
+            </button>
+
+            <button type="button" class="showcase-tab" data-project-id="hotel-management-system" data-status="archived" role="tab" aria-selected="false">
+              <div class="tab-meta">
+                <span>03 / SQL</span>
+                <span class="status-dot archived" aria-hidden="true"></span>
+              </div>
+              <span class="tab-title">Hotel Management System</span>
+              <span class="mono-index">Archived</span>
+            </button>
+
+            <button type="button" class="showcase-tab" data-project-id="loop-based-calculator" data-status="archived" role="tab" aria-selected="false">
+              <div class="tab-meta">
+                <span>04 / PYTHON</span>
+                <span class="status-dot archived" aria-hidden="true"></span>
+              </div>
+              <span class="tab-title">Loop-Based Calculator</span>
+              <span class="mono-index">Archived</span>
+            </button>
+          </div>
+
+          <div class="showcase-stage spotlight-card" id="showcaseStage" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>02 / Technical Stack</div>
+            <h2 class="section-title">Skills &amp; Lab Work</h2>
+            <p class="section-desc">
+              Tools, languages, and hands-on hardware fundamentals I actively study and use.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card spotlight-card">
+            <div class="skill-head">
+              <div class="skill-icon"><i class="lab la-python"></i></div>
+              <span class="mono-index">01</span>
             </div>
+            <h3>Python</h3>
+            <p>Loops, control flow, scripting fundamentals, and structured problem solving.</p>
+          </article>
 
-        </nav>
-    </header>
+          <article class="skill-card spotlight-card">
+            <div class="skill-head">
+              <div class="skill-icon"><i class="las la-code"></i></div>
+              <span class="mono-index">02</span>
+            </div>
+            <h3>C++</h3>
+            <p>Object-oriented programming concepts and core language fundamentals.</p>
+          </article>
 
+          <article class="skill-card spotlight-card">
+            <div class="skill-head">
+              <div class="skill-icon"><i class="las la-database"></i></div>
+              <span class="mono-index">03</span>
+            </div>
+            <h3>SQL / MySQL</h3>
+            <p>Relational queries, schema basics, and Python-to-MySQL database connectivity.</p>
+          </article>
 
-    <main>
+          <article class="skill-card spotlight-card">
+            <div class="skill-head">
+              <div class="skill-icon"><i class="lab la-html5"></i></div>
+              <span class="mono-index">04</span>
+            </div>
+            <h3>HTML, CSS &amp; JavaScript</h3>
+            <p>Clean static layouts, responsive styling, DOM interactivity, and zero-build web sites.</p>
+          </article>
 
-        <!-- HOME -->
-        <section id="home" class="home section">
+          <article class="skill-card spotlight-card">
+            <div class="skill-head">
+              <div class="skill-icon"><i class="lab la-git-alt"></i></div>
+              <span class="mono-index">05</span>
+            </div>
+            <h3>Node.js &amp; Git / GitHub</h3>
+            <p>Local server hosting via Node.js, version control, collaboration, and GitHub Pages deployment.</p>
+          </article>
 
-            <div class="home-inner">
+          <article class="skill-card spotlight-card">
+            <div class="skill-head">
+              <div class="skill-icon"><i class="las la-microchip"></i></div>
+              <span class="mono-index">06</span>
+            </div>
+            <h3>Arduino &amp; Electronics Lab</h3>
+            <p>Arduino basics, simple circuits, ray optics demonstrations, and practical lab experiments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                <div class="home-content reveal">
-                    <p class="greeting">HELLO, WORLD.</p>
+    <!-- SPIE ANDC Student Chapter & Activities -->
+    <section id="spie" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>03 / Society &amp; Activities</div>
+            <h2 class="section-title">SPIE ANDC Student Chapter</h2>
+            <p class="section-desc">
+              Teams, outreach sessions, hardware demos, excursions, and competitions beyond regular coursework.
+            </p>
+          </div>
+          <a class="exp-meta-link" href="https://www.spieandc.org/" target="_blank" rel="noopener noreferrer">
+            <i class="las la-external-link-alt"></i> spieandc.org
+          </a>
+        </div>
 
-                    <h1>I'm <span>Aarush.</span></h1>
+        <div class="exp-tabs" role="group" aria-label="Filter activities">
+          <button type="button" class="filter-btn is-active" data-exp-filter="all">All</button>
+          <button type="button" class="filter-btn" data-exp-filter="teams">Chapter Teams</button>
+          <button type="button" class="filter-btn" data-exp-filter="hardware">Hardware &amp; Outreach</button>
+          <button type="button" class="filter-btn" data-exp-filter="events">Excursions &amp; Competitions</button>
+        </div>
 
-                    <h2>Electronics, Technology &amp; Programming.</h2>
-
-                    <p class="intro">
-                        A Physical Science student exploring the world
-                        of electronics, programming and technology.
-                        Interested in learning, experimenting and
-                        turning ideas into practical projects.
-                    </p>
-
-                    <div class="home-buttons">
-                        <a href="#projects" class="btn primary-btn">
-                            Explore My Projects
-                        </a>
-
-                        <a href="#contact" class="btn secondary-btn">
-                            Get In Touch
-                        </a>
-                    </div>
-
-                    <div class="social-links">
-                        <a href="https://github.com/17aar" target="_blank"
-                           rel="noopener noreferrer">GitHub ↗</a>
-                        <a href="https://www.linkedin.com/in/17aar/" target="_blank"
-                           rel="noopener noreferrer">LinkedIn ↗</a>
-                        <a href="https://www.instagram.com/17aarush/" target="_blank"
-                           rel="noopener noreferrer">Instagram ↗</a>
-                    </div>
+        <div class="exp-list">
+          <article class="exp-item is-open" id="exp-technical" data-category="teams">
+            <button type="button" class="exp-trigger" aria-expanded="true">
+              <span class="exp-period">ACTIVE</span>
+              <span class="exp-role-wrap">
+                <span class="exp-title">Technical Team</span>
+                <span class="exp-org">SPIE ANDC</span>
+              </span>
+              <i class="las la-plus exp-plus" aria-hidden="true"></i>
+            </button>
+            <div class="exp-body-wrap">
+              <div class="exp-body-inner">
+                <div class="exp-body">
+                  <p>Contributed to the <strong>Smart College Resource Finder</strong> (prototype done), shortlisted for <strong>SHODH UDAAN 2.0</strong>.</p>
+                  <ul>
+                    <li>Received project files from the team lead and hosted the server locally via Node.js.</li>
+                    <li>Sourced and uploaded structured data (professors, subjects, timetables, and resources), then exported updated builds back.</li>
+                    <li>Assisted alongside while the team lead delivered the formal presentation.</li>
+                  </ul>
                 </div>
+              </div>
+            </div>
+          </article>
 
-                <div class="hero-art reveal" aria-label="Abstract electronics-inspired geometric illustration">
-                    <div class="art-topline">
-                        <span>01 — EXPLORING IDEAS</span>
-                        <span>PHYSICAL SCIENCE</span>
-                    </div>
-
-                    <svg class="circuit-art" viewBox="0 0 500 440"
-                         role="img" aria-labelledby="circuit-title"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <title id="circuit-title">Abstract circuit and geometric illustration</title>
-
-                        <circle cx="250" cy="215" r="160" class="orbit orbit-one"/>
-                        <circle cx="250" cy="215" r="115" class="orbit orbit-two"/>
-                        <circle cx="250" cy="215" r="72" class="orbit orbit-three"/>
-
-                        <g class="circuit-lines">
-                            <path d="M250 55 V115 M250 315 V375"/>
-                            <path d="M90 215 H135 M365 215 H410"/>
-                            <path d="M137 102 L177 142 M323 288 L363 328"/>
-                            <path d="M137 328 L177 288 M323 142 L363 102"/>
-                        </g>
-
-                        <rect x="195" y="160" width="110" height="110"
-                              rx="9" class="chip"/>
-                        <rect x="212" y="177" width="76" height="76"
-                              rx="4" class="chip-inner"/>
-                        <path d="M230 215 H270 M250 195 V235" class="chip-detail"/>
-
-                        <g class="nodes">
-                            <circle cx="250" cy="55" r="5"/>
-                            <circle cx="250" cy="375" r="5"/>
-                            <circle cx="90" cy="215" r="5"/>
-                            <circle cx="410" cy="215" r="5"/>
-                            <circle cx="137" cy="102" r="5"/>
-                            <circle cx="363" cy="328" r="5"/>
-                            <circle cx="137" cy="328" r="5"/>
-                            <circle cx="363" cy="102" r="5"/>
-                        </g>
-
-                        <g class="small-points">
-                            <circle cx="250" cy="100" r="3"/>
-                            <circle cx="250" cy="330" r="3"/>
-                            <circle cx="135" cy="215" r="3"/>
-                            <circle cx="365" cy="215" r="3"/>
-                        </g>
-                    </svg>
-
-                    <div class="art-bottomline">
-                        <span>ELECTRONICS</span>
-                        <span>×</span>
-                        <span>TECHNOLOGY</span>
-                        <span>×</span>
-                        <span>CODE</span>
-                    </div>
+          <article class="exp-item" id="exp-executive" data-category="teams">
+            <button type="button" class="exp-trigger" aria-expanded="false">
+              <span class="exp-period">2026–27</span>
+              <span class="exp-role-wrap">
+                <span class="exp-title">Executive Team</span>
+                <span class="exp-org">SPIE ANDC</span>
+              </span>
+              <i class="las la-plus exp-plus" aria-hidden="true"></i>
+            </button>
+            <div class="exp-body-wrap">
+              <div class="exp-body-inner">
+                <div class="exp-body">
+                  <p>Executive Member for the 2026–27 tenure, supporting chapter operations and internal team coordination.</p>
                 </div>
-
+              </div>
             </div>
-        </section>
+          </article>
 
-
-        <!-- ABOUT -->
-        <section id="about" class="section">
-
-            <div class="section-heading reveal">
-                <p class="section-label">GET TO KNOW ME</p>
-                <h2>About Me</h2>
-            </div>
-
-            <div class="about-content reveal">
-
-                <p>
-                    I'm currently pursuing a B.Sc. in Physical Science
-                    with Electronics at Acharya Narendra Dev College,
-                    University of Delhi.
-                </p>
-
-                <p>
-                    My interests lie in electronics, programming and
-                    emerging technologies. I enjoy exploring how
-                    things work, experimenting with different ideas
-                    and developing practical solutions through
-                    technology.
-                </p>
-
-                <p>
-                    I'm continuously working on improving my
-                    technical skills, gaining hands-on experience
-                    and learning through collaboration and projects.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- SKILLS -->
-        <section id="skills" class="section">
-
-            <div class="section-heading reveal">
-                <p class="section-label">WHAT I WORK WITH</p>
-                <h2>Skills & Technologies</h2>
-            </div>
-
-            <div class="skills-grid reveal">
-
-                <div class="skill-card">
-                    <span>01</span>
-                    <h3>Python</h3>
-                    <p>Programming and problem solving</p>
+          <article class="exp-item" id="exp-management" data-category="teams">
+            <button type="button" class="exp-trigger" aria-expanded="false">
+              <span class="exp-period">VOLUNTEER</span>
+              <span class="exp-role-wrap">
+                <span class="exp-title">Management Team</span>
+                <span class="exp-org">SPIE ANDC</span>
+              </span>
+              <i class="las la-plus exp-plus" aria-hidden="true"></i>
+            </button>
+            <div class="exp-body-wrap">
+              <div class="exp-body-inner">
+                <div class="exp-body">
+                  <ul>
+                    <li>Volunteered at the Annual Certificate Ceremony (room setup, decoration, and certificate distribution).</li>
+                    <li>Helped set up chapter stalls at <strong>SHODH UDAAN 2.0</strong>.</li>
+                  </ul>
                 </div>
-
-                <div class="skill-card">
-                    <span>02</span>
-                    <h3>C++</h3>
-                    <p>Programming fundamentals</p>
-                </div>
-
-                <div class="skill-card">
-                    <span>03</span>
-                    <h3>SQL</h3>
-                    <p>Database fundamentals</p>
-                </div>
-
-                <div class="skill-card">
-                    <span>04</span>
-                    <h3>HTML & CSS</h3>
-                    <p>Web development</p>
-                </div>
-
-                <div class="skill-card">
-                    <span>05</span>
-                    <h3>Arduino</h3>
-                    <p>Microcontrollers and sensors</p>
-                </div>
-
-                <div class="skill-card">
-                    <span>06</span>
-                    <h3>Electronics</h3>
-                    <p>Circuits and practical experiments</p>
-                </div>
-
+              </div>
             </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section">
-
-            <div class="section-heading reveal">
-                <p class="section-label">MY WORK</p>
-                <h2>Selected Projects</h2>
-                <p class="section-description">
-                    A collection of projects I've worked on
-                    while exploring programming and electronics.
-                </p>
-            </div>
-
-            <div class="projects-grid reveal">
-
-                <article class="project-card">
-
-                    <div class="project-number">01 / PYTHON</div>
-
-                    <h3>Hotel Management System</h3>
-
-                    <p>
-                        A Python-based application designed to
-                        manage basic hotel operations and
-                        maintain relevant information.
-                    </p>
-
-                    <div class="tags">
-                        <span>Python</span>
-                    </div>
-
-                </article>
-
-
-                <article class="project-card">
-
-                    <div class="project-number">02 / PYTHON</div>
-
-                    <h3>Calculator</h3>
-
-                    <p>
-                        A simple calculator application
-                        implementing basic arithmetic
-                        operations using Python.
-                    </p>
-
-                    <div class="tags">
-                        <span>Python</span>
-                    </div>
-
-                </article>
-
-
-                <article class="project-card">
-
-                    <div class="project-number">03 / WEB DEVELOPMENT</div>
-
-                    <h3>Smart College Resource Finder</h3>
-
-                    <p>
-                        A college resource platform developed
-                        with the SPIE Technical Team to make
-                        academic and campus-related information
-                        more accessible.
-                    </p>
-
-                    <div class="tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-
-                </article>
-
-
-                <article class="project-card">
-
-                    <div class="project-number">04 / ELECTRONICS</div>
-
-                    <h3>Automated Solar Tracker</h3>
-
-                    <p>
-                        A completed team project under RAWS,
-                        focused on developing an automated
-                        solar tracking system.
-                    </p>
-
-                    <div class="tags">
-                        <span>Arduino</span>
-                        <span>Electronics</span>
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- EXPERIENCE -->
-        <section id="experience" class="section">
-
-            <div class="section-heading reveal">
-                <p class="section-label">BEYOND THE CLASSROOM</p>
-                <h2>Experience & Activities</h2>
-            </div>
-
-            <div class="experience-list reveal">
-
-
-                <!-- SPIE TECH -->
-                <article class="experience-card">
-
-                    <div class="experience-top">
-                        <h3>SPIE Student Chapter</h3>
-                        <span class="experience-type">Technical Team</span>
-                    </div>
-
-                    <p>
-                        Worked on the Smart College Resource Finder
-                        project, which was later presented at
-                        <strong>Shodhra 2.0</strong> as part of the team.
-                    </p>
-
-                </article>
-
-
-                <!-- SPIE EXECUTIVE -->
-                <article class="experience-card">
-
-                    <div class="experience-top">
-                        <h3>SPIE Student Chapter</h3>
-                        <span class="experience-type">Executive Team</span>
-                    </div>
-
-                    <p>
-                        Member of the SPIE Executive Team,
-                        contributing to student chapter activities.
-                    </p>
-
-                </article>
-
-
-                <!-- SPIE MANAGEMENT -->
-                <article class="experience-card">
-
-                    <div class="experience-top">
-                        <h3>SPIE Student Chapter</h3>
-                        <span class="experience-type">Management Team</span>
-                    </div>
-
-                    <p>
-                        Assisted with organizational duties.
-                    </p>
-
-                </article>
-
-
-                <!-- RAWS -->
-                <article class="experience-card">
-
-                    <div class="experience-top">
-                        <h3>RAWS</h3>
-                        <span class="experience-type">Team Member</span>
-                    </div>
-
-                    <p>
-                        Worked as part of a team on the
-                        Automated Solar Tracker project.
-                    </p>
-
-                </article>
-
-
-                <!-- SCHOOL CLUB -->
-                <article class="experience-card">
-
-                    <div class="experience-top">
-                        <h3>School Club</h3>
-                        <span class="experience-type">Volunteer</span>
-                    </div>
-
-                    <p>
-                        Participated in a teaching initiative,
-                        helping schoolchildren with learning activities.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-        <section id="contact" class="section">
-
-            <div class="contact-content reveal">
-
-                <p class="section-label">GET IN TOUCH</p>
-
-                <h2>Let's Connect.</h2>
-
-                <p>
-                    Always open to learning, collaborating
-                    and connecting with people interested
-                    in technology and innovation.
-                </p>
-
-                <a href="mailto:aarush.pokhriyal.17@gmail.com" class="btn primary-btn">
-                    Say Hello ↗
-                </a>
-
-                <div class="contact-socials">
-
-                    <a href="https://github.com/17aar" target="_blank"
-                        rel="noopener noreferrer">GitHub</a>
-
-                    <a href="https://www.linkedin.com/in/17aar/" target="_blank"
-                        rel="noopener noreferrer">LinkedIn</a>
-
-                    <a href="https://www.instagram.com/17aarush/" target="_blank"
-                        rel="noopener noreferrer">Instagram</a>
-
+          </article>
+
+          <article class="exp-item" id="exp-raws" data-category="hardware">
+            <button type="button" class="exp-trigger" aria-expanded="false">
+              <span class="exp-period">HARDWARE</span>
+              <span class="exp-role-wrap">
+                <span class="exp-title">RAWS (Raspberry Pi &amp; Arduino Wing)</span>
+                <span class="exp-org">SPIE ANDC</span>
+              </span>
+              <i class="las la-plus exp-plus" aria-hidden="true"></i>
+            </button>
+            <div class="exp-body-wrap">
+              <div class="exp-body-inner">
+                <div class="exp-body">
+                  <ul>
+                    <li>Attended the wing's hands-on Arduino training session.</li>
+                    <li>Worked on the <strong>Automated Solar Tracker</strong> learning build.</li>
+                    <li>Demonstrated <strong>ray optics</strong> using a ray optics kit at the SPIE stall during <strong>SHODH UDAAN 2.0</strong>.</li>
+                  </ul>
                 </div>
-
+              </div>
             </div>
+          </article>
 
-        </section>
+          <article class="exp-item" id="exp-school-club" data-category="hardware">
+            <button type="button" class="exp-trigger" aria-expanded="false">
+              <span class="exp-period">OUTREACH</span>
+              <span class="exp-role-wrap">
+                <span class="exp-title">SPIE School Club</span>
+                <span class="exp-org">SoSE Sec 5, Dwarka</span>
+              </span>
+              <i class="las la-plus exp-plus" aria-hidden="true"></i>
+            </button>
+            <div class="exp-body-wrap">
+              <div class="exp-body-inner">
+                <div class="exp-body">
+                  <p>Participated in an outreach excursion to <strong>SoSE Sec 5, Dwarka</strong>, presenting and explaining water conductivity and the effect of adding salt.</p>
+                </div>
+              </div>
+            </div>
+          </article>
 
-    </main>
+          <article class="exp-item" id="exp-excursions" data-category="events">
+            <button type="button" class="exp-trigger" aria-expanded="false">
+              <span class="exp-period">2026–27</span>
+              <span class="exp-role-wrap">
+                <span class="exp-title">Excursions &amp; Competitions</span>
+                <span class="exp-org">External</span>
+              </span>
+              <i class="las la-plus exp-plus" aria-hidden="true"></i>
+            </button>
+            <div class="exp-body-wrap">
+              <div class="exp-body-inner">
+                <div class="exp-body">
+                  <ul>
+                    <li>Attended <strong>SEMICON India 2026</strong> at Yashobhoomi, Dwarka.</li>
+                    <li>Participating as part of an ANDC team in <strong>Mimamsa '27</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <!-- Contact -->
+    <section id="contact" class="contact-section reveal">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>04 / Contact</div>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-desc" style="margin-top: 12px;">
+            Open to student project collaboration, electronics discussions, and technical communities.
+          </p>
 
-    <!-- FOOTER -->
-    <footer>
+          <div class="email-box">
+            <span class="email-text">aarush.pokhriyal.17@gmail.com</span>
+            <button type="button" class="copy-btn" id="copyEmailBtn">
+              <i class="las la-copy"></i> Copy
+            </button>
+          </div>
+        </div>
 
-        <p>© <span id="year"></span> Aarush. Built with curiosity.</p>
+        <div class="link-grid">
+          <a class="contact-card spotlight-card" href="https://github.com/17aar" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card-left"><i class="lab la-github"></i> GitHub</span>
+            <i class="las la-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="contact-card spotlight-card" href="https://www.linkedin.com/in/17aar/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card-left"><i class="lab la-linkedin-in"></i> LinkedIn</span>
+            <i class="las la-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="contact-card spotlight-card" href="https://www.instagram.com/17aarush/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card-left"><i class="lab la-instagram"></i> Instagram</span>
+            <i class="las la-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="contact-card spotlight-card" href="https://www.spieandc.org/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card-left"><i class="las la-atom"></i> SPIE ANDC</span>
+            <i class="las la-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <a href="#home">Back to top ↑</a>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Aarush Pokhariyal</span>
+      <span>Static HTML · CSS · JS · GitHub Pages</span>
+      <a href="#about">Back to top ↑</a>
+    </div>
+  </footer>
 
-    </footer>
+  <!-- Quickview Specification Modal -->
+  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div class="mono-index" style="margin-bottom: 4px;">SPECIFICATION SHEET</div>
+          <h3 class="section-title" style="font-size: 1.4rem;" id="modalTitle">Project</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="las la-times"></i>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
